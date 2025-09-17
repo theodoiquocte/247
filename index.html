@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Xác nhận</title>
+  <style>
+    :root{
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --accent: #0066ff;
+      --accent-2: #0047b3;
+      --text: #0f1724;
+      --shadow: 0 8px 24px rgba(18, 38, 63, 0.08);
+      --radius: 14px;
+    }
+
+    /* Reset nhẹ */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #eef2f8);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* Container để căn giữa (chiều dọc + ngang) */
+    .wrap{
+      width:100%;
+      max-width:720px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Button chính */
+    .confirm-btn{
+      appearance:none;
+      -webkit-appearance:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.6rem;
+      width:100%;
+      max-width:420px;
+      padding:16px 22px;
+      border-radius:12px;
+      font-weight:600;
+      font-size:1.05rem;
+      background:linear-gradient(180deg,var(--accent),var(--accent-2));
+      color:white;
+      border:0;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(3,102,214,0.18);
+      transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      user-select:none;
+    }
+    .confirm-btn:active{ transform: translateY(1px) scale(.998) }
+    .confirm-btn:focus{
+      outline: none;
+      box-shadow: 0 8px 24px rgba(3,102,214,0.22), 0 0 0 4px rgba(0,102,255,0.12);
+    }
+    .confirm-btn[aria-busy="true"]{ opacity:.7; cursor:wait }
+
+    /* Small caption above button (optional styling) */
+    .caption{
+      position:absolute;
+      top:18px;
+      left:24px;
+      font-size:.9rem;
+      color: #55607a;
+      display:none;
+    }
+
+    /* Responsive: trên mobile giảm padding và bo góc */
+    @media (max-width:480px){
+      .wrap{ padding:28px; border-radius:12px }
+      .confirm-btn{ padding:14px 18px; font-size:1rem }
+      .caption{ display:block; left:12px; top:12px }
+    }
+
+    /* Hữu ích: container nhỏ gọn nếu muốn đặt trên background trống (không bắt buộc) */
+    .center-only{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="region" aria-label="Xác nhận không phải robot">
+    <button
+      id="confirmBtn"
+      class="confirm-btn"
+      type="button"
+      aria-label="Xác nhận không phải là robot"
+    >
+      xác nhận không phải là robot
+    </button>
+  </div>
+
+  <script>
+    (function(){
+      const btn = document.getElementById('confirmBtn');
+      const target = 'https://theodoiquocte247.com/';
+
+      // Hàm chuyển hướng (dùng replace để không lưu lịch sử nếu muốn)
+      function go(){
+        // nhỏ nhẹ hiệu ứng busy
+        btn.setAttribute('aria-busy','true');
+        // delay nhỏ để thấy hiệu ứng (0 nghĩa là redirect ngay)
+        setTimeout(() => {
+          // location.href = target; // mở trong same tab
+          location.assign(target);
+        }, 120);
+      }
+
+      // Click
+      btn.addEventListener('click', go);
+
+      // Keyboard accessibility: Enter / Space
+      btn.addEventListener('keydown', function(e){
+        if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') {
+          // ngăn cuộn trang khi space
+          e.preventDefault();
+          go();
+        }
+      });
+
+      // Optional: support activation via touchstart to feel snappier on some devices
+      btn.addEventListener('touchstart', function(){ btn.classList.add('touched'); }, {passive:true});
+      btn.addEventListener('touchend', function(){ btn.classList.remove('touched'); }, {passive:true});
+    })();
+  </script>
+</body>
+</html>
